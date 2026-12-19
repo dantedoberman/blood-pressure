@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="Простий офлайн-щоденник артеріального тиску під час вагітності.">
+  <title>Мій щоденник тиску</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div><p class="eyebrow">ЩОДЕННИК ЗДОРОВ’Я</p><h1>Мій тиск</h1><p class="sub">Спокійно записуй показники та спостерігай за змінами.</p></div>
+      <span class="pregnancy">🤰 28 тиждень</span>
+    </header>
+
+    <section class="notice" aria-label="Важлива інформація">
+      <strong>Під час вагітності</strong>
+      <p>Цей щоденник допомагає зберігати записи, але не встановлює діагноз і не замінює лікаря. Якщо тиск <b>140/90 мм рт. ст. або вище</b>, зв’яжись зі своїм акушером/лікарем того ж дня. Якщо показник <b>160/110 або вище</b>, потрібна невідкладна медична оцінка. За сильного головного болю, порушення зору, болю під ребрами, задишки або раптового значного набряку звертайся по медичну допомогу негайно — навіть якщо тиск нижчий.</p>
+    </section>
+
+    <section class="card">
+      <div class="section-heading"><div><p class="eyebrow">НОВИЙ ЗАПИС</p><h2>Вимірювання тиску</h2></div><span class="icon">＋</span></div>
+      <form id="entryForm">
+        <div class="grid two">
+          <label>Дата<input id="date" type="date" required></label>
+          <label>Час<input id="time" type="time" required></label>
+        </div>
+        <div class="grid three">
+          <label>Верхній (SYS)<input id="sys" type="number" min="50" max="260" placeholder="120" required></label>
+          <label>Нижній (DIA)<input id="dia" type="number" min="30" max="160" placeholder="80" required></label>
+          <label>Пульс<input id="pulse" type="number" min="30" max="220" placeholder="75"></label>
+        </div>
+        <label>Самопочуття / симптоми <span class="muted">(необов’язково)</span><textarea id="notes" rows="2" placeholder="Наприклад: почувалася добре, відпочила перед вимірюванням…"></textarea></label>
+        <button class="primary" type="submit">Зберегти вимірювання</button>
+        <p id="formMessage" class="form-message" role="status"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="section-heading"><div><p class="eyebrow">ІСТОРІЯ</p><h2>Останні вимірювання</h2></div><span id="count" class="count">0 записів</span></div>
+      <div id="records" class="records"><p class="empty">Поки що записів немає. Додай перше вимірювання вище.</p></div>
+    </section>
+
+    <section class="card weekly">
+      <div class="section-heading"><div><p class="eyebrow">КОЖНІ 7 ДНІВ</p><h2>Тижневий підсумок</h2></div><span class="icon">✦</span></div>
+      <p class="muted">Коли мине 7 днів від першого запису або завершиться черговий 7-денний період, тут з’явиться готовий запит для ChatGPT.</p>
+      <div id="weeklyStatus" class="week-status"></div>
+      <button id="makePrompt" class="secondary" type="button">Створити запит для ChatGPT</button>
+      <textarea id="prompt" class="prompt" rows="9" readonly placeholder="Тут з’явиться текст запиту з твоїми записами…"></textarea>
+      <div class="actions"><button id="copyPrompt" class="primary" type="button" disabled>Копіювати запит</button><a class="text-link" href="https://chatgpt.com/" target="_blank" rel="noopener">Відкрити ChatGPT ↗</a></div>
+      <p class="tiny">Перед надсиланням перевір дані. Не додавай до запиту особисті ідентифікаційні дані. Аналіз ChatGPT не замінює консультацію лікаря.</p>
+    </section>
+
+    <section class="card">
+      <div class="section-heading"><div><p class="eyebrow">ТВОЇ ДАНІ</p><h2>Резервна копія</h2></div><span class="icon">↗</span></div>
+      <p class="muted">Записи зберігаються лише в цьому браузері на цьому пристрої. Експортуй резервну копію, щоб не втратити їх.</p>
+      <div class="actions"><button id="export" class="secondary" type="button">Завантажити резервну копію</button><label class="file-button">Імпортувати копію<input id="importFile" type="file" accept="application/json"></label></div>
+      <p id="backupMessage" class="form-message" role="status"></p>
+    </section>
+
+    <footer>Зроблено для уважного спостереження за самопочуттям 💜<br><span>Дані не надсилаються на сервер.</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
